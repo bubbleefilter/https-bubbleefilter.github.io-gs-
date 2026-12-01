@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS칼텍스 서울 KIXX 랜덤 선수 뽑기</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: radial-gradient(circle at center, #0a2e2a 0%, #0d1117 100%);
+      color: #ffffff;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .card {
+      text-align: center;
+      padding: 44px 36px;
+      border-radius: 20px;
+      background: rgba(25, 34, 38, 0.9);
+      border: 1px solid rgba(0, 169, 143, 0.35);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      min-width: 300px;
+      max-width: 90%;
+    }
+    .team-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: rgba(0, 169, 143, 0.15);
+      color: #00d2b2;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+    .volleyball-spinner {
+      font-size: 48px;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+      margin-bottom: 16px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .status-text {
+      font-size: 15px;
+      color: #a0b3b0;
+      margin-bottom: 10px;
+    }
+    #roulette-box {
+      background: #11191c;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 8px;
+      border: 1px solid #233338;
+    }
+    #player-pos {
+      font-size: 13px;
+      color: #00a98f;
+      font-weight: 600;
+      margin-bottom: 4px;
+      height: 18px;
+    }
+    #player-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      min-height: 42px;
+    }
+    .highlight {
+      color: #00e5c3 !important;
+      transform: scale(1.05);
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="team-badge">GS칼텍스 서울 KIXX · 2026-27</div>
+  <br>
+  <div class="volleyball-spinner">🏐</div>
+  <div class="status-text" id="status-msg">오늘의 선수를 뽑는 중...</div>
+  
+  <div id="roulette-box">
+    <div id="player-pos">-</div>
+    <div id="player-name">준비 중</div>
+  </div>
+</div>
+
+<script>
+  // 2026-27 시즌 GS칼텍스 서울 KIXX 현역 선수단 (19명)
+  // name: 화면 표시용 (등번호 + 이름)
+  // doc: 나무위키 실제 문서 제목 (동명이인 괄호 반영)
+  const players = [
+    // 아웃사이드 히터 (OH)
+    { pos: "아웃사이드 히터 (OH)", name: "No.11 김주향", doc: "김주향" },
+    { pos: "아웃사이드 히터 (OH)", name: "No.12 이주아", doc: "이주아(2006)" },
+    { pos: "아웃사이드 히터 (OH)", name: "No.13 박은빈", doc: "박은빈(배구선수)" },
+    { pos: "아웃사이드 히터 (OH)", name: "No.16 오해솔", doc: "오해솔" },
+    { pos: "아웃사이드 히터 (OH)", name: "No.17 김미연", doc: "김미연" },
+    { pos: "아웃사이드 히터 (OH)", name: "No.18 권민지", doc: "권민지" },
+    { pos: "아웃사이드 히터 (OH) · 주장", name: "No.19 유서연", doc: "유서연" },
+    { pos: "아웃사이드 히터 (OH)", name: "No.26 타나차", doc: "타나차 쑥솟" },
+
+    // 아포짓 스파이커 (OP)
+    { pos: "아포짓 스파이커 (OP)", name: "No.5 실바", doc: "지젤 실바" },
+
+    // 미들 블로커 (MB)
+    { pos: "미들 블로커 (MB)", name: "No.1 최가은", doc: "최가은" },
+    { pos: "미들 블로커 (MB)", name: "No.4 서채원", doc: "서채원" },
+    { pos: "미들 블로커 (MB)", name: "No.10 최유림", doc: "최유림" },
+    { pos: "미들 블로커 (MB)", name: "No.54 오세연", doc: "오세연" },
+
+    // 세터 (S)
+    { pos: "세터 (S)", name: "No.3 이윤신", doc: "이윤신" },
+    { pos: "세터 (S)", name: "No.6 최윤영", doc: "최윤영" },
+    { pos: "세터 (S)", name: "No.14 김지원", doc: "김지원(배구선수)" },
+    { pos: "세터 (S)", name: "No.15 박사랑", doc: "박사랑" },
+
+    // 리베로 (L)
+    { pos: "리베로 (L)", name: "No.2 김효임", doc: "김효임" },
+    { pos: "리베로 (L)", name: "No.47 한수진", doc: "한수진(1999)" }
+  ];
+
+  const posEl = document.getElementById("player-pos");
+  const nameEl = document.getElementById("player-name");
+  const statusEl = document.getElementById("status-msg");
+
+  // 최종 당첨 선수 1명 추첨
+  const picked = players[Math.floor(Math.random() * players.length)];
+
+  // 0.06초마다 선수 이름과 포지션이 빠르게 돌아가는 룰렛 효과
+  const roulette = setInterval(() => {
+    const temp = players[Math.floor(Math.random() * players.length)];
+    posEl.innerText = temp.pos;
+    nameEl.innerText = temp.name;
+  }, 60);
+
+  // 2초 후 룰렛 정지 및 당첨 발표
+  setTimeout(() => {
+    clearInterval(roulette);
+    statusEl.innerText = "나무위키 문서로 이동합니다!";
+    posEl.innerText = picked.pos;
+    nameEl.innerText = `🎉 ${picked.name}`;
+    nameEl.classList.add("highlight");
+
+    // 0.9초 뒤 해당 선수의 나무위키 문서로 이동
+    setTimeout(() => {
+      window.location.href = `https://namu.wiki/w/${encodeURIComponent(picked.doc)}`;
+    }, 900);
+  }, 2000);
+</script>
+
+</body>
+</html>
