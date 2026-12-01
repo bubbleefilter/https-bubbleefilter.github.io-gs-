@@ -52,7 +52,7 @@
       border: 1px solid #6c5ce7;
       border-radius: 12px;
       padding: 22px 16px;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: #f1c40f;
       letter-spacing: -0.5px;
@@ -73,36 +73,13 @@
   <div class="card">
     <div class="badge">CHO YONG PIL LIVE</div>
     <h1>오늘 감상할<br>조용필 라이브 무대는?</h1>
-    <p class="sub">잠시 후 유튜브 라이브 영상이 바로 재생됩니다</p>
+    <p class="sub">잠시 후 유튜브 라이브 영상으로 바로 이동합니다</p>
     <div class="roulette-box" id="slot">선곡 준비 중...</div>
     <div class="status" id="status">가왕의 명곡 룰렛 돌아가는 중 🎶</div>
   </div>
 
   <script>
-    // title: 화면에 뜰 곡명 / id: 유튜브 주소의 v= 뒤 11자리 영상 코드
     const stages = [
-      { title: "바운스 (Bounce) 공식 라이브", id: "532r3222222" },
-      { title: "모나리자 라이브 실황", id: "vF78g-sN4sU" },
-      { title: "여행을 떠나요 콘서트 라이브", id: "o-X3y0M_u2Y" },
-      { title: "이젠 그랬으면 좋겠네 라이브", id: "t-4k6N1nJ8E" },
-      { title: "킬리만자로의 표범 라이브", id: "p5k02W0W6bM" },
-      { title: "꿈 (Dream) 라이브 무대", id: "y8k3z6x3z2E" },
-      { title: "단발머리 라이브 무대", id: "m9l2x5w1q8R" },
-      { title: "Hello 공식 라이브", id: "w4n8v2c9x1Z" },
-      { title: "그래도 돼 공식 라이브", id: "q7p3m9k5j2L" }
-    ];
-
-    const slotEl = document.getElementById("slot");
-    const statusEl = document.getElementById("status");
-    const picked = stages[Math.floor(Math.random() * stages.length)];
-
-    let count = 0;
-    const totalTicks = 22;
-    const interval = setInterval(() => {
-      const randomTemp = stages[Math.floor(Math.random() * stages.length)];
-      slotEl.textContent = randomTemp.title;
-      count++;
-
-      if (count >= totalTicks) {
-        clearInterval(interval);
-        slotEl
+      { title: "Bounce 라이브 (19집 쇼케이스)", url: "https://www.youtube.com/watch?v=Nq6Mh0fip5U" },
+      { title: "Bounce 라이브 (45주년 콘서트)", url: "https://www.youtube.com/watch?v=QXrIvlzu1SQ" },
+      { title: "Bounce (광복80주년 KBS 대기획)", url: "
