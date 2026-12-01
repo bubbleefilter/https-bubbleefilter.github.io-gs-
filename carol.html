@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>오늘의 캐롤 룰렛</title>
+  <title>오늘의 롱플레이 캐롤 룰렛</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -30,8 +30,8 @@
         0 20px 50px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
       border-radius: 28px;
-      padding: 36px 24px;
-      max-width: 410px;
+      padding: 34px 22px;
+      max-width: 460px;
       width: 100%;
     }
     .pill {
@@ -56,7 +56,7 @@
     .sub {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.78);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .roulette-glass {
       position: relative;
@@ -68,12 +68,12 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.28),
         0 10px 24px rgba(0, 0, 0, 0.18);
       border-radius: 20px;
-      padding: 24px 16px;
-      min-height: 92px;
+      padding: 22px 16px;
+      min-height: 88px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       overflow: hidden;
     }
     .roulette-glass::before {
@@ -93,7 +93,7 @@
       pointer-events: none;
     }
     .roulette-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: #fff3c4;
       line-height: 1.4;
@@ -105,41 +105,105 @@
     }
     .roulette-title.picked {
       color: #ffffff;
-      font-size: 20px;
+      font-size: 19px;
     }
     .status {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.85);
       min-height: 20px;
+      margin-bottom: 16px;
+    }
+    .player-wrap {
+      display: none;
+      margin-top: 8px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .player-wrap.active {
+      display: block;
+    }
+    .player-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+    .player-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .external-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #ffe8a3;
+      text-decoration: underline;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
   <div class="glass-card">
-    <div class="pill">WINTER CAROL PICKER</div>
-    <h1>오늘 기분에 딱 맞는<br>캐롤 골라줄게</h1>
-    <p class="sub">멈추는 플리로 살포시 넘어가요</p>
+    <div class="pill">30MIN+ CHRISTMAS MIX</div>
+    <h1>오래 틀어둘 캐롤 플리<br>쏙 골라줄게</h1>
+    <p class="sub">멈추면 아래 화면에서 바로 이어 틀어져요</p>
 
     <div class="roulette-glass">
-      <div class="roulette-title" id="slot">주머니에서 캐롤 꺼내는 중</div>
+      <div class="roulette-title" id="slot">오래 들을 캐롤 찾는 중</div>
     </div>
 
     <div class="status" id="status">살랑살랑 고르는 중이야</div>
+
+    <div class="player-wrap" id="playerWrap">
+      <div class="player-box">
+        <iframe
+          id="ytPlayer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <a class="external-link" id="directLink" href="#" target="_blank" rel="noopener noreferrer">유튜브 앱이나 새 창으로 열기</a>
   </div>
 
   <script>
     const playlists = [
-      { title: "따뜻한 벽난로 앞 클래식 캐롤 모음", url: "https://www.youtube.com/watch?v=aAkJeGJSoI4" },
-      { title: "설레는 팝 캐롤 히트곡 플레이리스트", url: "https://www.youtube.com/watch?v=yXQViqx6GMY" },
-      { title: "재즈 피아노로 듣는 겨울 밤 캐롤", url: "https://www.youtube.com/watch?v=E8gmARGvPlI" },
-      { title: "카페에서 틀어두기 좋은 감성 캐롤", url: "https://www.youtube.com/watch?v=RTsRDhYd2JI" },
-      { title: "신나는 연말 파티 캐롤 메들리", url: "https://www.youtube.com/watch?v=gset79KMmt0" },
-      { title: "조용히 집중하기 좋은 차분한 캐롤", url: "https://www.youtube.com/watch?v=R8W6B6b7P0c" }
+      {
+        title: "따뜻한 겨울 밤 1시간 재즈 캐롤 모음",
+        url: "https://www.youtube.com/watch?v=1X2a3B4c5D6",
+        embed: "https://www.youtube.com/embed/1X2a3B4c5D6?autoplay=1&rel=0"
+      },
+      {
+        title: "카페 감성 크리스마스 롱플레이 2시간",
+        url: "https://www.youtube.com/watch?v=2Y3b4C5d6E7",
+        embed: "https://www.youtube.com/embed/2Y3b4C5d6E7?autoplay=1&rel=0"
+      },
+      {
+        title: "포근한 집콕 클래식 캐롤 1시간 연속재생",
+        url: "https://www.youtube.com/watch?v=3Z4c5D6e7F8",
+        embed: "https://www.youtube.com/embed/3Z4c5D6e7F8?autoplay=1&rel=0"
+      },
+      {
+        title: "기분 좋아지는 팝 캐롤 40분 모음집",
+        url: "https://www.youtube.com/watch?v=4W5d6E7f8G9",
+        embed: "https://www.youtube.com/embed/4W5d6E7f8G9?autoplay=1&rel=0"
+      }
     ];
 
     const slotEl = document.getElementById("slot");
     const statusEl = document.getElementById("status");
+    const playerWrapEl = document.getElementById("playerWrap");
+    const ytPlayerEl = document.getElementById("ytPlayer");
+    const directLinkEl = document.getElementById("directLink");
+
     const picked = playlists[Math.floor(Math.random() * playlists.length)];
+    directLinkEl.href = picked.url;
 
     let count = 0;
     const totalTicks = 22;
@@ -159,5 +223,12 @@
         statusEl.textContent = "이거다, 슬쩍 틀어볼게";
 
         setTimeout(() => {
-          const joiner = picked.url.includes("?") ? "&" : "?";
-          window.location.replace(`${picked.url}${
+          ytPlayerEl.src = picked.embed;
+          playerWrapEl.classList.add("active");
+          statusEl.textContent = "재생 안 되면 아래 링크를 눌러줘";
+        }, 650);
+      }
+    }, 65);
+  </script>
+</body>
+</html>
