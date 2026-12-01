@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘 감상할 조용필 라이브 무대는? 🎤</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(135deg, #1a1124 0%, #5b2c6f 50%, #1c2833 100%);
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(18, 14, 26, 0.88);
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 40px 28px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+    .badge {
+      display: inline-block;
+      background: #d4af37;
+      color: #111111;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    p.sub {
+      font-size: 14px;
+      color: #d0c8dc;
+      margin-bottom: 28px;
+    }
+    .roulette-box {
+      background: #0d0a14;
+      border: 1px solid #6c5ce7;
+      border-radius: 12px;
+      padding: 22px 16px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f1c40f;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: keep-all;
+    }
+    .status {
+      font-size: 13px;
+      color: #b2bec3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">CHO YONG PIL LIVE</div>
+    <h1>오늘 감상할<br>조용필 라이브 무대는?</h1>
+    <p class="sub">잠시 후 유튜브 라이브 영상으로 바로 이동합니다</p>
+    <div class="roulette-box" id="slot">선곡 준비 중...</div>
+    <div class="status" id="status">가왕의 명곡 룰렛 돌아가는 중 🎶</div>
+  </div>
+
+  <script>
+    // 아래 형식대로 원하는 유튜브 라이브 제목과 링크를 마음껏 추가/수정하세요!
+    const stages = [
+      { title: "바운스 (Bounce) 라이브", url: "https://www.youtube.com/results?search_query=조용필+바운스+라이브" },
+      { title: "모나리자 콘서트 실황", url: "https://www.youtube.com/results?search_query=조용필+모나리자+라이브" },
+      { title: "여행을 떠나요 라이브", url: "https://www.youtube.com/results?search_query=조용필+여행을+떠나요+라이브" },
+      { title: "단발머리 라이브 무대", url: "https://www.youtube.com/results?search_query=조용필+단발머리+라이브" },
+      { title: "꿈 라이브 무대", url: "https://www.youtube.com/results?search_query=조용필+꿈+라이브" },
+      { title: "킬리만자로의 표범 라이브", url: "https://www.youtube.com/results?search_query=조용필+킬리만자로의+표범+라이브" },
+      { title: "Hello 라이브 무대", url: "https://www.youtube.com/results?search_query=조용필+Hello+라이브" },
+      { title: "그 겨울의 찻집 라이브", url: "https://www.youtube.com/results?search_query=조용필+그+겨울의+찻집+라이브" },
+      { title: "이젠 그랬으면 좋겠네 라이브", url: "https://www.youtube.com/results?search_query=조용필+이젠+그랬으면+좋겠네+라이브" },
+      { title: "창밖의 여자 라이브", url: "https://www.youtube.com/results?search_query=조용필+창밖의+여자+라이브" }
+    ];
+
+    const slotEl = document.getElementById("slot");
+    const statusEl = document.getElementById("status");
+    const picked = stages[Math.floor(Math.random() * stages.length)];
+
+    let count = 0;
+    const totalTicks = 22;
+    const interval = setInterval(() => {
+      const randomTemp = stages[Math.floor(Math.random() * stages.length)];
+      slotEl.textContent = randomTemp.title;
+      count++;
+
+      if (count >= totalTicks) {
+        clearInterval(interval);
+        slotEl.textContent = `🎤 ${picked.title}`;
+        slotEl.style.color = "#ffffff";
+        statusEl.textContent = "선곡 완료! 유튜브로 이동합니다...";
+
+        setTimeout(() => {
+          window.location.replace(picked.url);
+        }, 700);
+      }
+    }, 65);
+  </script>
+</body>
+</html>
