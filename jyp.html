@@ -82,4 +82,37 @@
     const stages = [
       { title: "Bounce 라이브 (19집 쇼케이스)", url: "https://www.youtube.com/watch?v=Nq6Mh0fip5U" },
       { title: "Bounce 라이브 (45주년 콘서트)", url: "https://www.youtube.com/watch?v=QXrIvlzu1SQ" },
-      { title: "Bounce (광복80주년 KBS 대기획)", url: "
+      { title: "Bounce (광복80주년 KBS 대기획)", url: "https://www.youtube.com/watch?v=y3pFZ_N5dMA" },
+      { title: "모나리자 Live Version", url: "https://www.youtube.com/watch?v=d3ELJevtrSQ" },
+      { title: "Mona Lisa (40주년 콘서트)", url: "https://www.youtube.com/watch?v=cE_nGUXnOVA" },
+      { title: "여행을 떠나요 (40주년 콘서트)", url: "https://www.youtube.com/watch?v=0_Pa0bk1tqo" },
+      { title: "여행을 떠나요 (1997년 방송 라이브)", url: "https://www.youtube.com/watch?v=H_aZkORxhqU" },
+      { title: "이젠 그랬으면 좋겠네 (노영심의 작은음악회)", url: "https://www.youtube.com/watch?v=dVmetU41h7s" }
+    ];
+
+    const slotEl = document.getElementById("slot");
+    const statusEl = document.getElementById("status");
+    const picked = stages[Math.floor(Math.random() * stages.length)];
+
+    let count = 0;
+    const totalTicks = 22;
+    const interval = setInterval(() => {
+      const randomTemp = stages[Math.floor(Math.random() * stages.length)];
+      slotEl.textContent = randomTemp.title;
+      count++;
+
+      if (count >= totalTicks) {
+        clearInterval(interval);
+        slotEl.textContent = `🎤 ${picked.title}`;
+        slotEl.style.color = "#ffffff";
+        statusEl.textContent = "선곡 완료! 영상이 바로 재생됩니다...";
+
+        setTimeout(() => {
+          const joiner = picked.url.includes("?") ? "&" : "?";
+          window.location.replace(`${picked.url}${joiner}autoplay=1`);
+        }, 700);
+      }
+    }, 65);
+  </script>
+</body>
+</html>
