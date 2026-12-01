@@ -70,7 +70,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="badge">FC SEOUL</div>
+    <div class="badge">FC SEOUL 2026</div>
     <h1>평생 응원할<br>운명의 FC서울 선수는?</h1>
     <p class="sub">잠시 후 당신의 최애 선수 프로필로 이동합니다</p>
     <div class="roulette-box" id="slot">추첨 준비 중...</div>
@@ -78,24 +78,49 @@
   </div>
 
   <script>
-    // FC서울 주요 선수 명단 (선수명, 나무위키 문서명)
+    // 2026 시즌 FC서울 1군 선수단 명단 (선수명, 나무위키 문서명)
     const players = [
-      { name: "기성용", wiki: "기성용" },
-      { name: "린가드", wiki: "제시 린가드" },
-      { name: "조영욱", wiki: "조영욱" },
-      { name: "강성진", wiki: "강성진(축구선수)" },
-      { name: "일류첸코", wiki: "스타니슬라프 일류첸코" },
-      { name: "김주성", wiki: "김주성(2000)" },
-      { name: "최준", wiki: "최준(축구선수)" },
-      { name: "강현무", wiki: "강현무" },
+      // GK
+      { name: "임준섭", wiki: "임준섭(축구선수)" },
+      { name: "구성윤", wiki: "구성윤" },
       { name: "백종범", wiki: "백종범" },
+      { name: "강현무", wiki: "강현무" },
+      { name: "윤기욱", wiki: "윤기욱" },
+      // DF
+      { name: "이상민", wiki: "이상민(1998)" },
       { name: "야잔", wiki: "야잔 알아랍" },
-      { name: "이승모", wiki: "이승모" },
-      { name: "류재문", wiki: "류재문" },
-      { name: "김진야", wiki: "김진야" },
+      { name: "최준", wiki: "최준(축구선수)" },
+      { name: "안재민", wiki: "안재민" },
+      { name: "이한도", wiki: "이한도" },
+      { name: "김진수", wiki: "김진수(축구선수)" },
       { name: "박성훈", wiki: "박성훈(2003)" },
+      { name: "박수일", wiki: "박수일" },
+      { name: "이서현", wiki: "이서현(축구선수)" },
+      { name: "김강준", wiki: "김강준(축구선수)" },
+      // MF
+      { name: "바베츠", wiki: "흐르보예 바베츠" },
+      { name: "정승원", wiki: "정승원(축구선수)" },
+      { name: "이승모", wiki: "이승모" },
+      { name: "안데르손", wiki: "안데르송 지 올리베이라 다 시우바" },
+      { name: "정하원", wiki: "정하원" },
+      { name: "고필관", wiki: "고필관" },
+      { name: "김민준", wiki: "김민준(2000년 2월)" },
+      { name: "백상훈", wiki: "백상훈" },
+      { name: "김지원", wiki: "김지원(축구선수)" },
+      { name: "로스", wiki: "후안 안토니오 로스" },
       { name: "황도윤", wiki: "황도윤" },
-      { name: "루카스", wiki: "루카스 실바(1999)" }
+      { name: "손정범", wiki: "손정범" },
+      { name: "정현웅", wiki: "정현웅" },
+      { name: "신지섭", wiki: "신지섭" },
+      { name: "박장한결", wiki: "박장한결" },
+      // FW
+      { name: "클리말라", wiki: "파트리크 클리말라" },
+      { name: "후이즈", wiki: "레오나르도 아세베도" },
+      { name: "정현우", wiki: "정현우(축구선수)" },
+      { name: "조영욱", wiki: "조영욱" },
+      { name: "천성훈", wiki: "천성훈" },
+      { name: "문선민", wiki: "문선민" },
+      { name: "바또", wiki: "바또 세일로 사무엘" }
     ];
 
     const slotEl = document.getElementById("slot");
