@@ -3,79 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>오늘 틀어둘 크리스마스 캐롤 플리는? 🎄</title>
+  <title>오늘의 캐롤 룰렛</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background: linear-gradient(135deg, #0f291e 0%, #7b1e26 55%, #162436 100%);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 138, 128, 0.45), transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(129, 212, 250, 0.42), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(165, 214, 167, 0.35), transparent 50%),
+        linear-gradient(155deg, #1b2432 0%, #2c1e36 52%, #162926 100%);
       color: #ffffff;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 20px;
     }
-    .card {
-      background: rgba(16, 20, 24, 0.9);
-      border: 2px solid #e6c25f;
-      border-radius: 20px;
-      padding: 40px 28px;
-      max-width: 420px;
+    .glass-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-radius: 28px;
+      padding: 36px 24px;
+      max-width: 410px;
       width: 100%;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
     }
-    .badge {
+    .pill {
       display: inline-block;
-      background: #c0392b;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffe8a3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     h1 {
       font-size: 22px;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-    p.sub {
-      font-size: 14px;
-      color: #d8dee9;
-      margin-bottom: 28px;
-    }
-    .roulette-box {
-      background: #0b0e12;
-      border: 1px solid #2ecc71;
-      border-radius: 12px;
-      padding: 22px 16px;
-      font-size: 20px;
       font-weight: 800;
-      color: #f9e79f;
-      letter-spacing: -0.5px;
-      margin-bottom: 20px;
-      min-height: 82px;
+      line-height: 1.38;
+      margin-bottom: 8px;
+      color: #fffdf9;
+    }
+    .sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 24px;
+    }
+    .roulette-glass {
+      position: relative;
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 10px 24px rgba(0, 0, 0, 0.18);
+      border-radius: 20px;
+      padding: 24px 16px;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .roulette-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+    .roulette-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff3c4;
+      line-height: 1.4;
       word-break: keep-all;
+      transition: transform 0.08s ease, color 0.2s ease;
+    }
+    .roulette-title.tick {
+      transform: translateY(-2px);
+    }
+    .roulette-title.picked {
+      color: #ffffff;
+      font-size: 20px;
     }
     .status {
       font-size: 13px;
-      color: #cbd5e1;
+      color: rgba(255, 255, 255, 0.85);
+      min-height: 20px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">CHRISTMAS CAROL PLAYLIST</div>
-    <h1>오늘 틀어둘<br>크리스마스 캐롤 플리는?</h1>
-    <p class="sub">룰렛이 멈추면 유튜브 재생 화면으로 이동합니다</p>
-    <div class="roulette-box" id="slot">선곡 준비 중...</div>
-    <div class="status" id="status">연말 캐롤 룰렛 돌아가는 중 ❄️</div>
+  <div class="glass-card">
+    <div class="pill">WINTER CAROL PICKER</div>
+    <h1>오늘 기분에 딱 맞는<br>캐롤 골라줄게</h1>
+    <p class="sub">멈추는 플리로 살포시 넘어가요</p>
+
+    <div class="roulette-glass">
+      <div class="roulette-title" id="slot">주머니에서 캐롤 꺼내는 중</div>
+    </div>
+
+    <div class="status" id="status">살랑살랑 고르는 중이야</div>
   </div>
 
   <script>
@@ -97,20 +146,18 @@
     const interval = setInterval(() => {
       const randomTemp = playlists[Math.floor(Math.random() * playlists.length)];
       slotEl.textContent = randomTemp.title;
+      slotEl.classList.remove("tick");
+      void slotEl.offsetWidth;
+      slotEl.classList.add("tick");
       count++;
 
       if (count >= totalTicks) {
         clearInterval(interval);
-        slotEl.textContent = `🎄 ${picked.title}`;
-        slotEl.style.color = "#ffffff";
-        statusEl.textContent = "선택 완료! 유튜브로 이동합니다...";
+        slotEl.textContent = picked.title;
+        slotEl.classList.remove("tick");
+        slotEl.classList.add("picked");
+        statusEl.textContent = "이거다, 슬쩍 틀어볼게";
 
         setTimeout(() => {
           const joiner = picked.url.includes("?") ? "&" : "?";
-          window.location.replace(`${picked.url}${joiner}autoplay=1`);
-        }, 700);
-      }
-    }, 65);
-  </script>
-</body>
-</html>
+          window.location.replace(`${picked.url}${
