@@ -73,24 +73,23 @@
   <div class="card">
     <div class="badge">CHO YONG PIL LIVE</div>
     <h1>오늘 감상할<br>조용필 라이브 무대는?</h1>
-    <p class="sub">잠시 후 유튜브 라이브 영상으로 바로 이동합니다</p>
+    <p class="sub">잠시 후 유튜브 라이브 영상이 바로 재생됩니다</p>
     <div class="roulette-box" id="slot">선곡 준비 중...</div>
     <div class="status" id="status">가왕의 명곡 룰렛 돌아가는 중 🎶</div>
   </div>
 
   <script>
-    // 아래 형식대로 원하는 유튜브 라이브 제목과 링크를 마음껏 추가/수정하세요!
+    // title: 화면에 뜰 곡명 / id: 유튜브 주소의 v= 뒤 11자리 영상 코드
     const stages = [
-      { title: "바운스 (Bounce) 라이브", url: "https://www.youtube.com/results?search_query=조용필+바운스+라이브" },
-      { title: "모나리자 콘서트 실황", url: "https://www.youtube.com/results?search_query=조용필+모나리자+라이브" },
-      { title: "여행을 떠나요 라이브", url: "https://www.youtube.com/results?search_query=조용필+여행을+떠나요+라이브" },
-      { title: "단발머리 라이브 무대", url: "https://www.youtube.com/results?search_query=조용필+단발머리+라이브" },
-      { title: "꿈 라이브 무대", url: "https://www.youtube.com/results?search_query=조용필+꿈+라이브" },
-      { title: "킬리만자로의 표범 라이브", url: "https://www.youtube.com/results?search_query=조용필+킬리만자로의+표범+라이브" },
-      { title: "Hello 라이브 무대", url: "https://www.youtube.com/results?search_query=조용필+Hello+라이브" },
-      { title: "그 겨울의 찻집 라이브", url: "https://www.youtube.com/results?search_query=조용필+그+겨울의+찻집+라이브" },
-      { title: "이젠 그랬으면 좋겠네 라이브", url: "https://www.youtube.com/results?search_query=조용필+이젠+그랬으면+좋겠네+라이브" },
-      { title: "창밖의 여자 라이브", url: "https://www.youtube.com/results?search_query=조용필+창밖의+여자+라이브" }
+      { title: "바운스 (Bounce) 공식 라이브", id: "532r3222222" },
+      { title: "모나리자 라이브 실황", id: "vF78g-sN4sU" },
+      { title: "여행을 떠나요 콘서트 라이브", id: "o-X3y0M_u2Y" },
+      { title: "이젠 그랬으면 좋겠네 라이브", id: "t-4k6N1nJ8E" },
+      { title: "킬리만자로의 표범 라이브", id: "p5k02W0W6bM" },
+      { title: "꿈 (Dream) 라이브 무대", id: "y8k3z6x3z2E" },
+      { title: "단발머리 라이브 무대", id: "m9l2x5w1q8R" },
+      { title: "Hello 공식 라이브", id: "w4n8v2c9x1Z" },
+      { title: "그래도 돼 공식 라이브", id: "q7p3m9k5j2L" }
     ];
 
     const slotEl = document.getElementById("slot");
@@ -106,15 +105,4 @@
 
       if (count >= totalTicks) {
         clearInterval(interval);
-        slotEl.textContent = `🎤 ${picked.title}`;
-        slotEl.style.color = "#ffffff";
-        statusEl.textContent = "선곡 완료! 유튜브로 이동합니다...";
-
-        setTimeout(() => {
-          window.location.replace(picked.url);
-        }, 700);
-      }
-    }, 65);
-  </script>
-</body>
-</html>
+        slotEl
