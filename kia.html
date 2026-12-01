@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIA 타이거즈 운명의 선수 뽑기 🐯</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(135deg, #0b132b 0%, #ea0029 100%);
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(15, 18, 30, 0.88);
+      border: 2px solid #ea0029;
+      border-radius: 20px;
+      padding: 40px 28px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .badge {
+      display: inline-block;
+      background: #ea0029;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    p.sub {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 28px;
+    }
+    .roulette-box {
+      background: #070a14;
+      border: 1px solid #3a415a;
+      border-radius: 12px;
+      padding: 22px 16px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ff5c77;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .status {
+      font-size: 13px;
+      color: #aaaaaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">KIA TIGERS</div>
+    <h1>평생 응원할<br>운명의 KIA 선수는?</h1>
+    <p class="sub">잠시 후 당신의 최애 선수 프로필로 이동합니다</p>
+    <div class="roulette-box" id="slot">추첨 준비 중...</div>
+    <div class="status" id="status">무르기 없음! 룰렛 돌아가는 중 ⚾</div>
+  </div>
+
+  <script>
+    // KIA 타이거즈 주요 선수 명단 (선수명, 나무위키 문서명)
+    const players = [
+      { name: "김도영", wiki: "김도영(야구선수)" },
+      { name: "양현종", wiki: "양현종" },
+      { name: "나성범", wiki: "나성범" },
+      { name: "최형우", wiki: "최형우" },
+      { name: "박찬호", wiki: "박찬호(1995)" },
+      { name: "김선빈", wiki: "김선빈" },
+      { name: "정해영", wiki: "정해영" },
+      { name: "이의리", wiki: "이의리" },
+      { name: "윤영철", wiki: "윤영철" },
+      { name: "곽도규", wiki: "곽도규" },
+      { name: "전상현", wiki: "전상현(야구선수)" },
+      { name: "최지민", wiki: "최지민(야구선수)" },
+      { name: "황동하", wiki: "황동하" },
+      { name: "김태군", wiki: "김태군" },
+      { name: "한준수", wiki: "한준수" },
+      { name: "이우성", wiki: "이우성" },
+      { name: "최원준", wiki: "최원준(1997)" },
+      { name: "소크라테스", wiki: "소크라테스 브리토" },
+      { name: "네일", wiki: "제임스 네일" },
+      { name: "서건창", wiki: "서건창" },
+      { name: "변우혁", wiki: "변우혁" },
+      { name: "홍종표", wiki: "홍종표" }
+    ];
+
+    const slotEl = document.getElementById("slot");
+    const statusEl = document.getElementById("status");
+    const picked = players[Math.floor(Math.random() * players.length)];
+
+    let count = 0;
+    const totalTicks = 22;
+    const interval = setInterval(() => {
+      const randomTemp = players[Math.floor(Math.random() * players.length)];
+      slotEl.textContent = randomTemp.name;
+      count++;
+
+      if (count >= totalTicks) {
+        clearInterval(interval);
+        slotEl.textContent = `🎉 ${picked.name} 🎉`;
+        slotEl.style.color = "#ffffff";
+        statusEl.textContent = "확정! 프로필 페이지로 이동합니다...";
+
+        setTimeout(() => {
+          window.location.replace("https://namu.wiki/w/" + encodeURIComponent(picked.wiki));
+        }, 700);
+      }
+    }, 65);
+  </script>
+</body>
+</html>
