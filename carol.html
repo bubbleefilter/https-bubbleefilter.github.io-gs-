@@ -175,60 +175,11 @@
   <script>
     const playlists = [
       {
-        title: "따뜻한 겨울 밤 1시간 재즈 캐롤 모음",
-        url: "https://www.youtube.com/watch?v=1X2a3B4c5D6",
-        embed: "https://www.youtube.com/embed/1X2a3B4c5D6?autoplay=1&rel=0"
+        title: "따뜻한 겨울 밤 재즈 캐롤 롱플레이",
+        id: "77ZozurkCFc",
+        url: "https://www.youtube.com/watch?v=77ZozurkCFc"
       },
       {
-        title: "카페 감성 크리스마스 롱플레이 2시간",
-        url: "https://www.youtube.com/watch?v=2Y3b4C5d6E7",
-        embed: "https://www.youtube.com/embed/2Y3b4C5d6E7?autoplay=1&rel=0"
-      },
-      {
-        title: "포근한 집콕 클래식 캐롤 1시간 연속재생",
-        url: "https://www.youtube.com/watch?v=3Z4c5D6e7F8",
-        embed: "https://www.youtube.com/embed/3Z4c5D6e7F8?autoplay=1&rel=0"
-      },
-      {
-        title: "기분 좋아지는 팝 캐롤 40분 모음집",
-        url: "https://www.youtube.com/watch?v=4W5d6E7f8G9",
-        embed: "https://www.youtube.com/embed/4W5d6E7f8G9?autoplay=1&rel=0"
-      }
-    ];
-
-    const slotEl = document.getElementById("slot");
-    const statusEl = document.getElementById("status");
-    const playerWrapEl = document.getElementById("playerWrap");
-    const ytPlayerEl = document.getElementById("ytPlayer");
-    const directLinkEl = document.getElementById("directLink");
-
-    const picked = playlists[Math.floor(Math.random() * playlists.length)];
-    directLinkEl.href = picked.url;
-
-    let count = 0;
-    const totalTicks = 22;
-    const interval = setInterval(() => {
-      const randomTemp = playlists[Math.floor(Math.random() * playlists.length)];
-      slotEl.textContent = randomTemp.title;
-      slotEl.classList.remove("tick");
-      void slotEl.offsetWidth;
-      slotEl.classList.add("tick");
-      count++;
-
-      if (count >= totalTicks) {
-        clearInterval(interval);
-        slotEl.textContent = picked.title;
-        slotEl.classList.remove("tick");
-        slotEl.classList.add("picked");
-        statusEl.textContent = "이거다, 슬쩍 틀어볼게";
-
-        setTimeout(() => {
-          ytPlayerEl.src = picked.embed;
-          playerWrapEl.classList.add("active");
-          statusEl.textContent = "재생 안 되면 아래 링크를 눌러줘";
-        }, 650);
-      }
-    }, 65);
-  </script>
-</body>
-</html>
+        title: "카페 감성 크리스마스 캐롤 모음집",
+        id: "OR0e-1V0b58",
+        url:
